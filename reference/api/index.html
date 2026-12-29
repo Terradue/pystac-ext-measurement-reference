@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://terradue.github.io/pystac-ext-measurement-reference/reference/api/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Python API - Measurement Reference PySTAC extension</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../assets/_mkdocstrings.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Python API";
+        var mkdocs_page_input_path = "reference/api.md";
+        var mkdocs_page_url = "/pystac-ext-measurement-reference/reference/api/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Measurement Reference PySTAC extension
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Tutorials</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tutorials/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tutorials/first-steps/">First steps</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">How-to guides</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../how-to/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../how-to/install/">Install</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../how-to/use-extension/">Work with Measurement Reference metadata</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../fields/">Measurement Reference fields</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Python API</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#pystac.extensions.mref">mref</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#pystac.extensions.mref.SCHEMA_URI">SCHEMA_URI</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#pystac.extensions.mref.MeasurementReferenceExtension">MeasurementReferenceExtension</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#pystac.extensions.mref.MeasurementReferenceExtension.references">references</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#pystac.extensions.mref.MeasurementReferenceExtension.__init__">__init__</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#pystac.extensions.mref.MeasurementReferenceExtension.apply">apply</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#pystac.extensions.mref.MeasurementReferenceExtension.clear">clear</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#pystac.extensions.mref.MeasurementReferenceExtension.ext">ext</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#pystac.extensions.mref.MeasurementReferenceExtension.get_schema_uri">get_schema_uri</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#pystac.extensions.mref.MeasurementReferenceExtension.has_extension">has_extension</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#pystac.extensions.mref.MeasurementReferenceExtension.set_null">set_null</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#pystac.extensions.mref.MeasurementReferenceExtension.validate">validate</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#pystac.extensions.mref.Reference">Reference</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#pystac.extensions.mref.Reference.description">description</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#pystac.extensions.mref.Reference.geometry">geometry</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#pystac.extensions.mref.Reference.id">id</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#pystac.extensions.mref.Reference.quantity">quantity</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#pystac.extensions.mref.Reference.radius">radius</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#pystac.extensions.mref.Reference.scope">scope</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#pystac.extensions.mref.Reference.type">type</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#pystac.extensions.mref.Reference.unit">unit</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#pystac.extensions.mref.Reference.value">value</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#pystac.extensions.mref.Reference.apply">apply</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#pystac.extensions.mref.Reference.create">create</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#pystac.extensions.mref.Geometry">Geometry</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#pystac.extensions.mref.Geometry.coordinates">coordinates</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#pystac.extensions.mref.Geometry.type">type</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#pystac.extensions.mref.Geometry.apply">apply</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#pystac.extensions.mref.Geometry.create">create</a>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Explanation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../explanation/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../explanation/architecture/">Architecture</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Measurement Reference PySTAC extension</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Reference</li>
+      <li class="breadcrumb-item active">Python API</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Terradue/pystac-ext-measurement-reference/edit/main/docs/reference/api.md">Edit on pystac-ext-measurement-reference</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="python-api">Python API<a class="headerlink" href="#python-api" title="Permanent link">&para;</a></h1>
+<p>Import from <code>pystac.extensions.mref</code>. Call
+<code>MeasurementReferenceExtension.ext(item, add_if_missing=True)</code> to register
+the schema. Use <code>Reference.create()</code> and <code>Geometry.create()</code> to populate
+the <a href="../fields/">reference fields</a>.</p>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<h2 id="pystac.extensions.mref" class="doc doc-heading">
+            <code>pystac.extensions.mref</code>
+
+
+<a href="#pystac.extensions.mref" class="headerlink" title="Permanent link">&para;</a></h2>
+
+    <div class="doc doc-contents first">
+
+        <p>Generated PySTAC extension. Edit the source schema and regenerate to update.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h3 id="pystac.extensions.mref.SCHEMA_URI" class="doc doc-heading">
+            <code class="highlight language-python">SCHEMA_URI = 'https://stac-extensions.github.io/measurement-reference/v0.1.0/schema.json'</code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-module-attribute"><code>module-attribute</code></small>
+  </span>
+
+<a href="#pystac.extensions.mref.SCHEMA_URI" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+    </div>
+
+</div>
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="pystac.extensions.mref.MeasurementReferenceExtension" class="doc doc-heading">
+            <code>MeasurementReferenceExtension</code>
+
+
+<a href="#pystac.extensions.mref.MeasurementReferenceExtension" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="pystac.extensions.base.PropertiesExtension">PropertiesExtension</span></code>, <code><span title="pystac.extensions.base.ExtensionManagementMixin">ExtensionManagementMixin</span>[<span title="pystac.Item">Item</span> | <span title="pystac.Collection">Collection</span> | <span title="pystac.Catalog">Catalog</span>]</code>, <code><span title="typing.Generic">Generic</span>[<span title="pystac.extensions.mref.T">T</span>]</code></p>
+
+
+
+        <p>Typed property wrapper; use ext() to check/register the extension.</p>
+<p>Setters preserve JSON representations, including date/time strings and nested
+dictionaries. None removes a property; set_null() explicitly writes JSON null.
+Validate the owning STAC object to enforce full schema constraints.</p>
+
+
+
+
+
+
+
+              <details class="quote">
+                <summary>Source code in <code>pystac/extensions/mref.py</code></summary>
+                <pre class="highlight"><code class="language-python">class MeasurementReferenceExtension(
+    PropertiesExtension,
+    ExtensionManagementMixin[pystac.Item | pystac.Collection | pystac.Catalog],
+    Generic[T],
+):
+    """Typed property wrapper; use ext() to check/register the extension.
+
+    Setters preserve JSON representations, including date/time strings and nested
+    dictionaries. None removes a property; set_null() explicitly writes JSON null.
+    Validate the owning STAC object to enforce full schema constraints.
+    """
+
+    def __init__(self, obj: T, target: str) -&gt; None:
+        """Bind a schema-supported STAC object's metadata for live updates."""
+        self.obj: T = obj
+        self._target = target
+        self.additional_read_properties: list[dict[str, Any]] | None = None
+        if isinstance(obj, (pystac.Item, pystac.ItemAssetDefinition)):
+            self.properties = obj.properties
+        else:
+            self.properties = obj.extra_fields
+        if isinstance(obj, pystac.Asset) and isinstance(obj.owner, pystac.Item):
+            self.additional_read_properties = [obj.owner.properties]
+
+    @classmethod
+    def get_schema_uri(cls) -&gt; str:
+        """The canonical schema identifier used for extension registration."""
+        return SCHEMA_URI
+
+    @classmethod
+    def has_extension(cls, obj: pystac.STACObject) -&gt; bool:
+        """Check this exact schema version; migrations are not generated."""
+        return SCHEMA_URI in (obj.stac_extensions or [])
+
+    @classmethod
+    def ext(
+        cls, obj: T, add_if_missing: bool = False
+    ) -&gt; MeasurementReferenceExtension[T]:
+        """Wrap a schema-supported object and optionally register its extension."""
+        target = _target_for(obj)
+        if isinstance(obj, (pystac.Asset, pystac.ItemAssetDefinition, pystac.Link)):
+            cls.ensure_owner_has_extension(obj, add_if_missing)
+        else:
+            cls.ensure_has_extension(obj, add_if_missing)
+        return cls(obj, target)
+
+    def _check_field(self, key: str) -&gt; None:
+        if self._target not in FIELD_TARGETS[key]:
+            raise pystac.ExtensionTypeError(f"{key} does not apply to {self._target}")
+
+    def clear(self, name: str) -&gt; None:
+        """Remove a field using its generated Python attribute name."""
+        key = FIELD_NAMES[name]
+        self._check_field(key)
+        self.properties.pop(key, None)
+
+    def set_null(self, name: str) -&gt; None:
+        """Write explicit JSON null; schema validation checks whether it is permitted."""
+        key = FIELD_NAMES[name]
+        self._check_field(key)
+        self._set_property(key, None, pop_if_none=False)
+
+    def validate(self) -&gt; None:
+        """Validate the whole Item/Collection against this extension's schema.
+
+        Assets are validated through their owner; unowned assets cannot be checked.
+        STAC core validation remains available separately through obj.validate().
+        """
+        from jsonschema import FormatChecker
+        from jsonschema.validators import validator_for
+
+        obj = self.obj
+        if isinstance(obj, (pystac.Asset, pystac.ItemAssetDefinition, pystac.Link)):
+            document = _validation_document(obj.owner)
+        else:
+            document = obj.to_dict()
+        validator_for(SCHEMA)(SCHEMA, format_checker=FormatChecker()).validate(document)
+
+    def apply(self, **values: Any) -&gt; None:
+        """Update only supplied fields; omitted fields are preserved.
+
+        Keys are generated Python attribute names. Unknown or inapplicable fields
+        are rejected before mutation. Validate the STAC object to check values afterwards.
+        """
+        for name in values:
+            if name not in FIELD_NAMES:
+                raise TypeError(f"Unknown extension field: {name}")
+            self._check_field(FIELD_NAMES[name])
+        for name, value in values.items():
+            setattr(self, name, value)
+
+    @property
+    def references(self) -&gt; list[Reference] | None:
+        "mref:references"
+        self._check_field("mref:references")
+        if "mref:references" in self.properties:
+            return cast(
+                "list[Reference] | None",
+                _decode(
+                    self.properties["mref:references"],
+                    ["list", ["object", "Reference"]],
+                ),
+            )
+        return cast(
+            "list[Reference] | None",
+            _decode(
+                self._get_property("mref:references", object),
+                ["list", ["object", "Reference"]],
+            ),
+        )
+
+    @references.setter
+    def references(self, value: list[Reference] | None) -&gt; None:
+        self._check_field("mref:references")
+        self._set_property("mref:references", _encode(value))</code></pre>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="pystac.extensions.mref.MeasurementReferenceExtension.references" class="doc doc-heading">
+            <code class="highlight language-python">references: list[Reference] | None</code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+      <small class="doc doc-label doc-label-writable"><code>writable</code></small>
+  </span>
+
+<a href="#pystac.extensions.mref.MeasurementReferenceExtension.references" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>mref:references</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="pystac.extensions.mref.MeasurementReferenceExtension.__init__" class="doc doc-heading">
+            <code class="highlight language-python">__init__(obj: T, target: str) -&gt; None</code>
+
+<a href="#pystac.extensions.mref.MeasurementReferenceExtension.__init__" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Bind a schema-supported STAC object's metadata for live updates.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>pystac/extensions/mref.py</code></summary>
+              <pre class="highlight"><code class="language-python">def __init__(self, obj: T, target: str) -&gt; None:
+    """Bind a schema-supported STAC object's metadata for live updates."""
+    self.obj: T = obj
+    self._target = target
+    self.additional_read_properties: list[dict[str, Any]] | None = None
+    if isinstance(obj, (pystac.Item, pystac.ItemAssetDefinition)):
+        self.properties = obj.properties
+    else:
+        self.properties = obj.extra_fields
+    if isinstance(obj, pystac.Asset) and isinstance(obj.owner, pystac.Item):
+        self.additional_read_properties = [obj.owner.properties]</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="pystac.extensions.mref.MeasurementReferenceExtension.apply" class="doc doc-heading">
+            <code class="highlight language-python">apply(**values: Any) -&gt; None</code>
+
+<a href="#pystac.extensions.mref.MeasurementReferenceExtension.apply" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Update only supplied fields; omitted fields are preserved.</p>
+<p>Keys are generated Python attribute names. Unknown or inapplicable fields
+are rejected before mutation. Validate the STAC object to check values afterwards.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>pystac/extensions/mref.py</code></summary>
+              <pre class="highlight"><code class="language-python">def apply(self, **values: Any) -&gt; None:
+    """Update only supplied fields; omitted fields are preserved.
+
+    Keys are generated Python attribute names. Unknown or inapplicable fields
+    are rejected before mutation. Validate the STAC object to check values afterwards.
+    """
+    for name in values:
+        if name not in FIELD_NAMES:
+            raise TypeError(f"Unknown extension field: {name}")
+        self._check_field(FIELD_NAMES[name])
+    for name, value in values.items():
+        setattr(self, name, value)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="pystac.extensions.mref.MeasurementReferenceExtension.clear" class="doc doc-heading">
+            <code class="highlight language-python">clear(name: str) -&gt; None</code>
+
+<a href="#pystac.extensions.mref.MeasurementReferenceExtension.clear" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Remove a field using its generated Python attribute name.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>pystac/extensions/mref.py</code></summary>
+              <pre class="highlight"><code class="language-python">def clear(self, name: str) -&gt; None:
+    """Remove a field using its generated Python attribute name."""
+    key = FIELD_NAMES[name]
+    self._check_field(key)
+    self.properties.pop(key, None)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="pystac.extensions.mref.MeasurementReferenceExtension.ext" class="doc doc-heading">
+            <code class="highlight language-python">ext(obj: T, add_if_missing: bool = False) -&gt; MeasurementReferenceExtension[T]</code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+<a href="#pystac.extensions.mref.MeasurementReferenceExtension.ext" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Wrap a schema-supported object and optionally register its extension.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>pystac/extensions/mref.py</code></summary>
+              <pre class="highlight"><code class="language-python">@classmethod
+def ext(
+    cls, obj: T, add_if_missing: bool = False
+) -&gt; MeasurementReferenceExtension[T]:
+    """Wrap a schema-supported object and optionally register its extension."""
+    target = _target_for(obj)
+    if isinstance(obj, (pystac.Asset, pystac.ItemAssetDefinition, pystac.Link)):
+        cls.ensure_owner_has_extension(obj, add_if_missing)
+    else:
+        cls.ensure_has_extension(obj, add_if_missing)
+    return cls(obj, target)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="pystac.extensions.mref.MeasurementReferenceExtension.get_schema_uri" class="doc doc-heading">
+            <code class="highlight language-python">get_schema_uri() -&gt; str</code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+<a href="#pystac.extensions.mref.MeasurementReferenceExtension.get_schema_uri" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>The canonical schema identifier used for extension registration.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>pystac/extensions/mref.py</code></summary>
+              <pre class="highlight"><code class="language-python">@classmethod
+def get_schema_uri(cls) -&gt; str:
+    """The canonical schema identifier used for extension registration."""
+    return SCHEMA_URI</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="pystac.extensions.mref.MeasurementReferenceExtension.has_extension" class="doc doc-heading">
+            <code class="highlight language-python">has_extension(obj: pystac.STACObject) -&gt; bool</code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+<a href="#pystac.extensions.mref.MeasurementReferenceExtension.has_extension" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Check this exact schema version; migrations are not generated.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>pystac/extensions/mref.py</code></summary>
+              <pre class="highlight"><code class="language-python">@classmethod
+def has_extension(cls, obj: pystac.STACObject) -&gt; bool:
+    """Check this exact schema version; migrations are not generated."""
+    return SCHEMA_URI in (obj.stac_extensions or [])</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="pystac.extensions.mref.MeasurementReferenceExtension.set_null" class="doc doc-heading">
+            <code class="highlight language-python">set_null(name: str) -&gt; None</code>
+
+<a href="#pystac.extensions.mref.MeasurementReferenceExtension.set_null" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Write explicit JSON null; schema validation checks whether it is permitted.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>pystac/extensions/mref.py</code></summary>
+              <pre class="highlight"><code class="language-python">def set_null(self, name: str) -&gt; None:
+    """Write explicit JSON null; schema validation checks whether it is permitted."""
+    key = FIELD_NAMES[name]
+    self._check_field(key)
+    self._set_property(key, None, pop_if_none=False)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="pystac.extensions.mref.MeasurementReferenceExtension.validate" class="doc doc-heading">
+            <code class="highlight language-python">validate() -&gt; None</code>
+
+<a href="#pystac.extensions.mref.MeasurementReferenceExtension.validate" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Validate the whole Item/Collection against this extension's schema.</p>
+<p>Assets are validated through their owner; unowned assets cannot be checked.
+STAC core validation remains available separately through obj.validate().</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>pystac/extensions/mref.py</code></summary>
+              <pre class="highlight"><code class="language-python">def validate(self) -&gt; None:
+    """Validate the whole Item/Collection against this extension's schema.
+
+    Assets are validated through their owner; unowned assets cannot be checked.
+    STAC core validation remains available separately through obj.validate().
+    """
+    from jsonschema import FormatChecker
+    from jsonschema.validators import validator_for
+
+    obj = self.obj
+    if isinstance(obj, (pystac.Asset, pystac.ItemAssetDefinition, pystac.Link)):
+        document = _validation_document(obj.owner)
+    else:
+        document = obj.to_dict()
+    validator_for(SCHEMA)(SCHEMA, format_checker=FormatChecker()).validate(document)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="pystac.extensions.mref.Reference" class="doc doc-heading">
+            <code>Reference</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#pystac.extensions.mref.Reference" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="pystac.extensions.mref._Object">_Object</span></code></p>
+
+
+
+        <p>Generated nested value object; unknown JSON members are preserved.</p>
+
+
+
+
+
+
+
+              <details class="quote">
+                <summary>Source code in <code>pystac/extensions/mref.py</code></summary>
+                <pre class="highlight"><code class="language-python">class Reference(_Object):
+    """Generated nested value object; unknown JSON members are preserved."""
+
+    _members: ClassVar[dict[str, str]] = {
+        "description": "description",
+        "geometry": "geometry",
+        "id": "id",
+        "quantity": "quantity",
+        "radius": "radius",
+        "scope": "scope",
+        "type": "type",
+        "unit": "unit",
+        "value": "value",
+    }
+
+    @classmethod
+    def create(
+        cls,
+        *,
+        type: str,
+        **_options: Unpack[_ReferenceCreate],
+    ) -&gt; Reference:
+        """Create a value from required members and typed optional keywords."""
+        _values: dict[str, object] = {
+            "type": type,
+            **_options,
+        }
+        unknown = _values.keys() - cls._members.keys()
+        if unknown:
+            raise TypeError(f"Unknown fields: {sorted(unknown)}")
+        return cls(
+            {cls._members[name]: _encode(value) for name, value in _values.items()}
+        )
+
+    def apply(self, **values: Unpack[_ReferenceUpdate]) -&gt; None:
+        """Update supplied members; omitted values are preserved and None removes."""
+        self._apply(values)
+
+    @property
+    def description(self) -&gt; str | None:
+        "description"
+        # Schema-derived typing at the unvalidated PySTAC JSON boundary.
+        return cast("str | None", self.properties.get("description"))
+
+    @description.setter
+    def description(self, value: str | None) -&gt; None:
+        if value is None:
+            self.properties.pop("description", None)
+        else:
+            self.properties["description"] = _encode(value)
+
+    @property
+    def geometry(self) -&gt; Geometry | None:
+        "geometry"
+        # Schema-derived typing at the unvalidated PySTAC JSON boundary.
+        return cast(
+            "Geometry | None",
+            _decode(self.properties.get("geometry"), ["object", "Geometry"]),
+        )
+
+    @geometry.setter
+    def geometry(self, value: Geometry | None) -&gt; None:
+        if value is None:
+            self.properties.pop("geometry", None)
+        else:
+            self.properties["geometry"] = _encode(value)
+
+    @property
+    def id(self) -&gt; str | None:
+        "id"
+        # Schema-derived typing at the unvalidated PySTAC JSON boundary.
+        return cast("str | None", self.properties.get("id"))
+
+    @id.setter
+    def id(self, value: str | None) -&gt; None:
+        if value is None:
+            self.properties.pop("id", None)
+        else:
+            self.properties["id"] = _encode(value)
+
+    @property
+    def quantity(self) -&gt; str | None:
+        "quantity"
+        # Schema-derived typing at the unvalidated PySTAC JSON boundary.
+        return cast("str | None", self.properties.get("quantity"))
+
+    @quantity.setter
+    def quantity(self, value: str | None) -&gt; None:
+        if value is None:
+            self.properties.pop("quantity", None)
+        else:
+            self.properties["quantity"] = _encode(value)
+
+    @property
+    def radius(self) -&gt; float | None:
+        "radius"
+        # Schema-derived typing at the unvalidated PySTAC JSON boundary.
+        return cast("float | None", self.properties.get("radius"))
+
+    @radius.setter
+    def radius(self, value: float | None) -&gt; None:
+        if value is None:
+            self.properties.pop("radius", None)
+        else:
+            self.properties["radius"] = _encode(value)
+
+    @property
+    def scope(self) -&gt; Literal["footprint"] | None:
+        "scope"
+        # Schema-derived typing at the unvalidated PySTAC JSON boundary.
+        return cast("Literal['footprint'] | None", self.properties.get("scope"))
+
+    @scope.setter
+    def scope(self, value: Literal["footprint"] | None) -&gt; None:
+        if value is None:
+            self.properties.pop("scope", None)
+        else:
+            self.properties["scope"] = _encode(value)
+
+    @property
+    def type(self) -&gt; str:
+        "type"
+        if "type" not in self.properties:
+            raise pystac.STACError("Missing required property: type")
+        # Schema-derived typing at the unvalidated PySTAC JSON boundary.
+        return cast("str", self.properties.get("type"))
+
+    @type.setter
+    def type(self, value: str | None) -&gt; None:
+        if value is None:
+            self.properties.pop("type", None)
+        else:
+            self.properties["type"] = _encode(value)
+
+    @property
+    def unit(self) -&gt; str | None:
+        "unit"
+        # Schema-derived typing at the unvalidated PySTAC JSON boundary.
+        return cast("str | None", self.properties.get("unit"))
+
+    @unit.setter
+    def unit(self, value: str | None) -&gt; None:
+        if value is None:
+            self.properties.pop("unit", None)
+        else:
+            self.properties["unit"] = _encode(value)
+
+    @property
+    def value(self) -&gt; float | None:
+        "value"
+        # Schema-derived typing at the unvalidated PySTAC JSON boundary.
+        return cast("float | None", self.properties.get("value"))
+
+    @value.setter
+    def value(self, value: float | None) -&gt; None:
+        if value is None:
+            self.properties.pop("value", None)
+        else:
+            self.properties["value"] = _encode(value)</code></pre>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="pystac.extensions.mref.Reference.description" class="doc doc-heading">
+            <code class="highlight language-python">description: str | None</code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+      <small class="doc doc-label doc-label-writable"><code>writable</code></small>
+  </span>
+
+<a href="#pystac.extensions.mref.Reference.description" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>description</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="pystac.extensions.mref.Reference.geometry" class="doc doc-heading">
+            <code class="highlight language-python">geometry: Geometry | None</code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+      <small class="doc doc-label doc-label-writable"><code>writable</code></small>
+  </span>
+
+<a href="#pystac.extensions.mref.Reference.geometry" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>geometry</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="pystac.extensions.mref.Reference.id" class="doc doc-heading">
+            <code class="highlight language-python">id: str | None</code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+      <small class="doc doc-label doc-label-writable"><code>writable</code></small>
+  </span>
+
+<a href="#pystac.extensions.mref.Reference.id" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>id</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="pystac.extensions.mref.Reference.quantity" class="doc doc-heading">
+            <code class="highlight language-python">quantity: str | None</code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+      <small class="doc doc-label doc-label-writable"><code>writable</code></small>
+  </span>
+
+<a href="#pystac.extensions.mref.Reference.quantity" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>quantity</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="pystac.extensions.mref.Reference.radius" class="doc doc-heading">
+            <code class="highlight language-python">radius: float | None</code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+      <small class="doc doc-label doc-label-writable"><code>writable</code></small>
+  </span>
+
+<a href="#pystac.extensions.mref.Reference.radius" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>radius</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="pystac.extensions.mref.Reference.scope" class="doc doc-heading">
+            <code class="highlight language-python">scope: Literal['footprint'] | None</code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+      <small class="doc doc-label doc-label-writable"><code>writable</code></small>
+  </span>
+
+<a href="#pystac.extensions.mref.Reference.scope" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>scope</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="pystac.extensions.mref.Reference.type" class="doc doc-heading">
+            <code class="highlight language-python">type: str</code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+      <small class="doc doc-label doc-label-writable"><code>writable</code></small>
+  </span>
+
+<a href="#pystac.extensions.mref.Reference.type" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>type</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="pystac.extensions.mref.Reference.unit" class="doc doc-heading">
+            <code class="highlight language-python">unit: str | None</code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+      <small class="doc doc-label doc-label-writable"><code>writable</code></small>
+  </span>
+
+<a href="#pystac.extensions.mref.Reference.unit" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>unit</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="pystac.extensions.mref.Reference.value" class="doc doc-heading">
+            <code class="highlight language-python">value: float | None</code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+      <small class="doc doc-label doc-label-writable"><code>writable</code></small>
+  </span>
+
+<a href="#pystac.extensions.mref.Reference.value" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>value</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="pystac.extensions.mref.Reference.apply" class="doc doc-heading">
+            <code class="highlight language-python">apply(**values: Unpack[_ReferenceUpdate]) -&gt; None</code>
+
+<a href="#pystac.extensions.mref.Reference.apply" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Update supplied members; omitted values are preserved and None removes.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>pystac/extensions/mref.py</code></summary>
+              <pre class="highlight"><code class="language-python">def apply(self, **values: Unpack[_ReferenceUpdate]) -&gt; None:
+    """Update supplied members; omitted values are preserved and None removes."""
+    self._apply(values)</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="pystac.extensions.mref.Reference.create" class="doc doc-heading">
+            <code class="highlight language-python">create(*, type: str, **_options: Unpack[_ReferenceCreate]) -&gt; Reference</code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+<a href="#pystac.extensions.mref.Reference.create" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Create a value from required members and typed optional keywords.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>pystac/extensions/mref.py</code></summary>
+              <pre class="highlight"><code class="language-python">@classmethod
+def create(
+    cls,
+    *,
+    type: str,
+    **_options: Unpack[_ReferenceCreate],
+) -&gt; Reference:
+    """Create a value from required members and typed optional keywords."""
+    _values: dict[str, object] = {
+        "type": type,
+        **_options,
+    }
+    unknown = _values.keys() - cls._members.keys()
+    if unknown:
+        raise TypeError(f"Unknown fields: {sorted(unknown)}")
+    return cls(
+        {cls._members[name]: _encode(value) for name, value in _values.items()}
+    )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h3 id="pystac.extensions.mref.Geometry" class="doc doc-heading">
+            <code>Geometry</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+<a href="#pystac.extensions.mref.Geometry" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><span title="pystac.extensions.mref._Object">_Object</span></code></p>
+
+
+
+        <p>Generated nested value object; unknown JSON members are preserved.</p>
+
+
+
+
+
+
+
+              <details class="quote">
+                <summary>Source code in <code>pystac/extensions/mref.py</code></summary>
+                <pre class="highlight"><code class="language-python">class Geometry(_Object):
+    """Generated nested value object; unknown JSON members are preserved."""
+
+    _members: ClassVar[dict[str, str]] = {
+        "coordinates": "coordinates",
+        "type": "type",
+    }
+
+    @classmethod
+    def create(
+        cls,
+        *,
+        coordinates: list[Any],
+        type: Literal["Point", "MultiPoint", "Polygon", "MultiPolygon"],
+    ) -&gt; Geometry:
+        """Create with typed members; omitted optionals are not written.
+
+        Explicit None writes null. Validate the STAC object to check value constraints.
+        """
+        _values = {
+            "coordinates": coordinates,
+            "type": type,
+        }
+        return cls(
+            {
+                key: _encode(value)
+                for key, value in _values.items()
+                if not isinstance(value, _Unset)
+            }
+        )
+
+    def apply(
+        self,
+        *,
+        coordinates: list[Any] | _Unset | None = _UNSET,
+        type: Literal["Point", "MultiPoint", "Polygon", "MultiPolygon"]
+        | _Unset
+        | None = _UNSET,
+    ) -&gt; None:
+        """Update supplied members; omitted values are preserved and None removes."""
+        self._apply(
+            {
+                "coordinates": coordinates,
+                "type": type,
+            }
+        )
+
+    @property
+    def coordinates(self) -&gt; list[Any]:
+        "coordinates"
+        if "coordinates" not in self.properties:
+            raise pystac.STACError("Missing required property: coordinates")
+        # Schema-derived typing at the unvalidated PySTAC JSON boundary.
+        return cast("list[Any]", self.properties.get("coordinates"))
+
+    @coordinates.setter
+    def coordinates(self, value: list[Any] | None) -&gt; None:
+        if value is None:
+            self.properties.pop("coordinates", None)
+        else:
+            self.properties["coordinates"] = _encode(value)
+
+    @property
+    def type(self) -&gt; Literal["Point", "MultiPoint", "Polygon", "MultiPolygon"]:
+        "type"
+        if "type" not in self.properties:
+            raise pystac.STACError("Missing required property: type")
+        # Schema-derived typing at the unvalidated PySTAC JSON boundary.
+        return cast(
+            "Literal['Point', 'MultiPoint', 'Polygon', 'MultiPolygon']",
+            self.properties.get("type"),
+        )
+
+    @type.setter
+    def type(
+        self, value: Literal["Point", "MultiPoint", "Polygon", "MultiPolygon"] | None
+    ) -&gt; None:
+        if value is None:
+            self.properties.pop("type", None)
+        else:
+            self.properties["type"] = _encode(value)</code></pre>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="pystac.extensions.mref.Geometry.coordinates" class="doc doc-heading">
+            <code class="highlight language-python">coordinates: list[Any]</code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+      <small class="doc doc-label doc-label-writable"><code>writable</code></small>
+  </span>
+
+<a href="#pystac.extensions.mref.Geometry.coordinates" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>coordinates</p>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-attribute">
+
+
+
+<h4 id="pystac.extensions.mref.Geometry.type" class="doc doc-heading">
+            <code class="highlight language-python">type: Literal['Point', 'MultiPoint', 'Polygon', 'MultiPolygon']</code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-property"><code>property</code></small>
+      <small class="doc doc-label doc-label-writable"><code>writable</code></small>
+  </span>
+
+<a href="#pystac.extensions.mref.Geometry.type" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>type</p>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="pystac.extensions.mref.Geometry.apply" class="doc doc-heading">
+            <code class="highlight language-python">apply(*, coordinates: list[Any] | _Unset | None = _UNSET, type: Literal['Point', 'MultiPoint', 'Polygon', 'MultiPolygon'] | _Unset | None = _UNSET) -&gt; None</code>
+
+<a href="#pystac.extensions.mref.Geometry.apply" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Update supplied members; omitted values are preserved and None removes.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>pystac/extensions/mref.py</code></summary>
+              <pre class="highlight"><code class="language-python">def apply(
+    self,
+    *,
+    coordinates: list[Any] | _Unset | None = _UNSET,
+    type: Literal["Point", "MultiPoint", "Polygon", "MultiPolygon"]
+    | _Unset
+    | None = _UNSET,
+) -&gt; None:
+    """Update supplied members; omitted values are preserved and None removes."""
+    self._apply(
+        {
+            "coordinates": coordinates,
+            "type": type,
+        }
+    )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="pystac.extensions.mref.Geometry.create" class="doc doc-heading">
+            <code class="highlight language-python">create(*, coordinates: list[Any], type: Literal['Point', 'MultiPoint', 'Polygon', 'MultiPolygon']) -&gt; Geometry</code>
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-classmethod"><code>classmethod</code></small>
+  </span>
+
+<a href="#pystac.extensions.mref.Geometry.create" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Create with typed members; omitted optionals are not written.</p>
+<p>Explicit None writes null. Validate the STAC object to check value constraints.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>pystac/extensions/mref.py</code></summary>
+              <pre class="highlight"><code class="language-python">@classmethod
+def create(
+    cls,
+    *,
+    coordinates: list[Any],
+    type: Literal["Point", "MultiPoint", "Polygon", "MultiPolygon"],
+) -&gt; Geometry:
+    """Create with typed members; omitted optionals are not written.
+
+    Explicit None writes null. Validate the STAC object to check value constraints.
+    """
+    _values = {
+        "coordinates": coordinates,
+        "type": type,
+    }
+    return cls(
+        {
+            key: _encode(value)
+            for key, value in _values.items()
+            if not isinstance(value, _Unset)
+        }
+    )</code></pre>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../fields/" class="btn btn-neutral float-left" title="Measurement Reference fields"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../explanation/" class="btn btn-neutral float-right" title="Overview">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Terradue/pystac-ext-measurement-reference" class="fa fa-code-fork" style="color: #fcfcfc"> pystac-ext-measurement-reference</a>
+        </span>
+    
+    
+      <span><a href="../fields/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../explanation/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

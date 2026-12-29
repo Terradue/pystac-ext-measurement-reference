@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://terradue.github.io/pystac-ext-measurement-reference/reference/fields/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Measurement Reference fields - Measurement Reference PySTAC extension</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../assets/_mkdocstrings.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Measurement Reference fields";
+        var mkdocs_page_input_path = "reference/fields.md";
+        var mkdocs_page_url = "/pystac-ext-measurement-reference/reference/fields/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Measurement Reference PySTAC extension
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Tutorials</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tutorials/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tutorials/first-steps/">First steps</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">How-to guides</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../how-to/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../how-to/install/">Install</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../how-to/use-extension/">Work with Measurement Reference metadata</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../">Overview</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Measurement Reference fields</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#placement">Placement</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#reference-object">Reference object</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#purposes">Purposes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#geometry-and-scope">Geometry and scope</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../api/">Python API</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Explanation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../explanation/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../explanation/architecture/">Architecture</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Measurement Reference PySTAC extension</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Reference</li>
+      <li class="breadcrumb-item active">Measurement Reference fields</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Terradue/pystac-ext-measurement-reference/edit/main/docs/reference/fields.md">Edit on pystac-ext-measurement-reference</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="measurement-reference-fields">Measurement Reference fields<a class="headerlink" href="#measurement-reference-fields" title="Permanent link">&para;</a></h1>
+<p>The <a href="https://github.com/Terradue/measurement-reference">v0.1.0 proposal</a>
+uses the prefix <code>mref</code>. Register
+<code>https://stac-extensions.github.io/measurement-reference/v0.1.0/schema.json</code>
+in the Item's <code>stac_extensions</code>.</p>
+<h2 id="placement">Placement<a class="headerlink" href="#placement" title="Permanent link">&para;</a></h2>
+<p>Supply a non-empty <code>mref:references</code> array in Item properties, directly on
+at least one Item Asset, or both. Every occurrence must be valid. An Asset
+array replaces the entire Item default. Array order conveys no priority.
+Collections, Item Asset Definitions, bands and the Item root are outside scope.</p>
+<h2 id="reference-object">Reference object<a class="headerlink" href="#reference-object" title="Permanent link">&para;</a></h2>
+<p>Member names inside each array entry are unprefixed. All strings must be non-empty.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>JSON type</th>
+<th>Meaning and constraints</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td>string</td>
+<td>Required purpose. See the vocabulary below.</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>string</td>
+<td>Optional identifier such as a station code.</td>
+</tr>
+<tr>
+<td><code>geometry</code></td>
+<td>object</td>
+<td>Explicit GeoJSON location or area. Use exactly one of this and <code>scope</code>.</td>
+</tr>
+<tr>
+<td><code>scope</code></td>
+<td>string</td>
+<td>Only <code>footprint</code> is defined.</td>
+</tr>
+<tr>
+<td><code>radius</code></td>
+<td>number</td>
+<td>Positive finite distance in metres around a Point only.</td>
+</tr>
+<tr>
+<td><code>quantity</code></td>
+<td>string</td>
+<td>Measured quantity. Required with <code>value</code>.</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td>number</td>
+<td>Assigned scalar, including zero or negative values.</td>
+</tr>
+<tr>
+<td><code>unit</code></td>
+<td>string</td>
+<td>Measurement unit. Required with <code>value</code>.</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td>Explanation of the selection or interpretation.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="purposes">Purposes<a class="headerlink" href="#purposes" title="Permanent link">&para;</a></h2>
+<p>Use <code>baseline</code> for relative measurements, <code>calibration</code> for estimating
+corrections, <code>georeferencing</code> for spatial control and <code>validation</code> for
+independent checks. A point used to fit a correction cannot independently
+validate that fit. Custom purposes are allowed. Explain them in <code>description</code>.</p>
+<h2 id="geometry-and-scope">Geometry and scope<a class="headerlink" href="#geometry-and-scope" title="Permanent link">&para;</a></h2>
+<p>Supported geometries are Point, MultiPoint, Polygon and MultiPolygon.
+Positions contain WGS 84 longitude and latitude in degrees, optionally
+followed by ellipsoidal height in metres. Longitude ranges from −180 to 180
+and latitude from −90 to 90. Rings require at least four positions and must
+close. Check closure separately because the schema only enforces ring length
+and position structure.</p>
+<p>An inherited footprint retains the Item's extent. An explicit Asset footprint
+uses its own coverage when available and otherwise uses the Item's geometry.
+An external station can lie outside the footprint. Setting a reference leaves
+the Item geometry and bounding box unchanged.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../" class="btn btn-neutral float-left" title="Overview"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../api/" class="btn btn-neutral float-right" title="Python API">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Terradue/pystac-ext-measurement-reference" class="fa fa-code-fork" style="color: #fcfcfc"> pystac-ext-measurement-reference</a>
+        </span>
+    
+    
+      <span><a href="../" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../api/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

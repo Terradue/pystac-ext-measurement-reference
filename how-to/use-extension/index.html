@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://terradue.github.io/pystac-ext-measurement-reference/how-to/use-extension/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Work with Measurement Reference metadata - Measurement Reference PySTAC extension</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../assets/_mkdocstrings.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Work with Measurement Reference metadata";
+        var mkdocs_page_input_path = "how-to/use-extension.md";
+        var mkdocs_page_url = "/pystac-ext-measurement-reference/how-to/use-extension/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Measurement Reference PySTAC extension
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Tutorials</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tutorials/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tutorials/first-steps/">First steps</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">How-to guides</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../install/">Install</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Work with Measurement Reference metadata</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#override-the-item-baseline-for-one-asset">Override the Item baseline for one Asset</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#restore-inheritance">Restore inheritance</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#diagnose-validation-errors">Diagnose validation errors</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../reference/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../reference/fields/">Measurement Reference fields</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../reference/api/">Python API</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Explanation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../explanation/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../explanation/architecture/">Architecture</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Measurement Reference PySTAC extension</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">How-to guides</li>
+      <li class="breadcrumb-item active">Work with Measurement Reference metadata</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Terradue/pystac-ext-measurement-reference/edit/main/docs/how-to/use-extension.md">Edit on pystac-ext-measurement-reference</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="work-with-measurement-references">Work with measurement references<a class="headerlink" href="#work-with-measurement-references" title="Permanent link">&para;</a></h1>
+<h2 id="override-the-item-baseline-for-one-asset">Override the Item baseline for one Asset<a class="headerlink" href="#override-the-item-baseline-for-one-asset" title="Permanent link">&para;</a></h2>
+<p>Use a Point and a radius to describe a circular area around a station.
+Here the east component uses a velocity of −1.2 mm/year within 50 metres
+of the station. The Item keeps its footprint default.</p>
+<pre class="highlight"><code class="language-python">from datetime import UTC, datetime
+
+import pystac
+from pystac.extensions.mref import Geometry, MeasurementReferenceExtension, Reference
+
+item = pystac.Item(
+    "velocity",
+    {
+        "type": "Polygon",
+        "coordinates": [[[12, 41], [13, 41], [13, 42], [12, 42], [12, 41]]],
+    },
+    [12, 41, 13, 42],
+    datetime.now(UTC),
+    {},
+)
+item.add_asset("east", pystac.Asset("east.tif"))
+ext = MeasurementReferenceExtension.ext(item, add_if_missing=True)
+ext.references = [Reference.create(type="baseline", scope="footprint")]
+
+east = MeasurementReferenceExtension.ext(item.assets["east"])
+east.references = [
+    Reference.create(
+        type="baseline",
+        geometry=Geometry.create(type="Point", coordinates=[12.49, 41.89]),
+        radius=50,
+        quantity="velocity",
+        value=-1.2,
+        unit="mm/year",
+    )
+]
+east.validate()
+document = item.to_dict()</code></pre>
+<h2 id="restore-inheritance">Restore inheritance<a class="headerlink" href="#restore-inheritance" title="Permanent link">&para;</a></h2>
+<p>An Asset inherits the Item's references until it supplies its own complete
+array. Assign <code>east.references = None</code> to restore inheritance. Editing a nested
+inherited reference directly changes the Item. Assign a new array first to
+keep the change local.</p>
+<pre class="highlight"><code class="language-python">east.references = None
+assert east.references == ext.references
+east.validate()</code></pre>
+<h2 id="diagnose-validation-errors">Diagnose validation errors<a class="headerlink" href="#diagnose-validation-errors" title="Permanent link">&para;</a></h2>
+<p>Use exactly one of a geometry or <code>scope="footprint"</code>. Radius is in metres and
+requires a Point. A scalar value requires both quantity and unit. Setters allow
+partial edits. Call <code>ext.validate()</code> to check the whole Item against the bundled
+extension schema offline. Invalid metadata raises <code>jsonschema.ValidationError</code>.
+PySTAC's separate <code>item.validate()</code> may try to fetch the proposed schema URI.</p>
+<p>If validation fails, inspect the error path. This example deliberately
+sets an empty override, then removes it.</p>
+<pre class="highlight"><code class="language-python">from jsonschema import ValidationError
+
+east.references = []
+try:
+    east.validate()
+except ValidationError as error:
+    print(error.json_path, error.message)
+finally:
+    east.clear("references")
+ext.validate()</code></pre>
+<p>See the <a href="../../reference/fields/">field rules</a> for valid combinations.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../install/" class="btn btn-neutral float-left" title="Install"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../reference/" class="btn btn-neutral float-right" title="Overview">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Terradue/pystac-ext-measurement-reference" class="fa fa-code-fork" style="color: #fcfcfc"> pystac-ext-measurement-reference</a>
+        </span>
+    
+    
+      <span><a href="../install/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../reference/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
