@@ -1,0 +1,12 @@
+version: '3'
+tasks:
+  test:
+    cmds: [hatch run pytest]
+  check:
+    cmds: [hatch run check]
+  build:
+    cmds: [hatch build]
+  generate:
+    cmds:
+      - python scripts/generate.py
+      - ruff format src
