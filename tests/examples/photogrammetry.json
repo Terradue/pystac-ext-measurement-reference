@@ -1,0 +1,57 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/measurement-reference/v0.1.0/schema.json"
+  ],
+  "id": "photogrammetry",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [12.43, 41.88],
+        [12.47, 41.88],
+        [12.47, 41.92],
+        [12.43, 41.92],
+        [12.43, 41.88]
+      ]
+    ]
+  },
+  "bbox": [12.43, 41.88, 12.47, 41.92],
+  "properties": {
+    "datetime": "2025-01-01T00:00:00Z",
+    "mref:references": [
+      {
+        "id": "GCP-001",
+        "type": "georeferencing",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [12.45, 41.9, 102.35]
+        }
+      },
+      {
+        "id": "GCP-002",
+        "type": "georeferencing",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [12.451, 41.901, 103.72]
+        }
+      },
+      {
+        "id": "GCP-003",
+        "type": "georeferencing",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [12.452, 41.9, 101.18]
+        }
+      }
+    ]
+  },
+  "links": [],
+  "assets": {
+    "data": {
+      "href": "./photogrammetry.tif",
+      "roles": ["data"]
+    }
+  }
+}

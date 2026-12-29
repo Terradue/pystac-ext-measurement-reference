@@ -1,0 +1,45 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/measurement-reference/v0.1.0/schema.json"
+  ],
+  "id": "hydrology",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [12.45, 41.885],
+        [12.49, 41.885],
+        [12.49, 41.925],
+        [12.45, 41.925],
+        [12.45, 41.885]
+      ]
+    ]
+  },
+  "bbox": [12.45, 41.885, 12.49, 41.925],
+  "properties": {
+    "datetime": "2025-01-01T00:00:00Z",
+    "mref:references": [
+      {
+        "id": "GAUGE-001",
+        "type": "baseline",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [12.473, 41.905]
+        },
+        "quantity": "gage_height",
+        "value": 0,
+        "unit": "m",
+        "description": "Local stream gauge datum."
+      }
+    ]
+  },
+  "links": [],
+  "assets": {
+    "data": {
+      "href": "./hydrology.tif",
+      "roles": ["data"]
+    }
+  }
+}

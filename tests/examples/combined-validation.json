@@ -1,0 +1,72 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/measurement-reference/v0.1.0/schema.json"
+  ],
+  "id": "combined-validation",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [11.23, 43.75],
+        [11.27, 43.75],
+        [11.27, 43.79],
+        [11.23, 43.79],
+        [11.23, 43.75]
+      ]
+    ]
+  },
+  "bbox": [11.23, 43.75, 11.27, 43.79],
+  "properties": {
+    "datetime": "2025-01-01T00:00:00Z",
+    "mref:references": [
+      {
+        "id": "CTRL-001",
+        "type": "calibration",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [11.252, 43.771]
+        },
+        "quantity": "ellipsoidal_height",
+        "value": 84.32,
+        "unit": "m"
+      }
+    ]
+  },
+  "links": [],
+  "assets": {
+    "data": {
+      "href": "./combined-validation.tif",
+      "roles": ["data"],
+      "mref:references": [
+        {
+          "id": "CTRL-001",
+          "type": "calibration",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [11.252, 43.771]
+          },
+          "quantity": "ellipsoidal_height",
+          "value": 84.32,
+          "unit": "m"
+        },
+        {
+          "type": "validation",
+          "geometry": {
+            "type": "MultiPoint",
+            "coordinates": [
+              [11.24, 43.76],
+              [11.26, 43.78]
+            ]
+          },
+          "description": "Independent checkpoints withheld from calibration."
+        }
+      ]
+    },
+    "overview": {
+      "href": "./overview.tif",
+      "roles": ["overview"]
+    }
+  }
+}

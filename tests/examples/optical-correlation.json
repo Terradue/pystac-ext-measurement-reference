@@ -1,0 +1,50 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/measurement-reference/v0.1.0/schema.json"
+  ],
+  "id": "optical-correlation",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [7.085, 45.885],
+        [7.125, 45.885],
+        [7.125, 45.925],
+        [7.085, 45.925],
+        [7.085, 45.885]
+      ]
+    ]
+  },
+  "bbox": [7.085, 45.885, 7.125, 45.925],
+  "properties": {
+    "datetime": "2025-01-01T00:00:00Z",
+    "mref:references": [
+      {
+        "type": "calibration",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [7.1, 45.9],
+              [7.11, 45.9],
+              [7.11, 45.91],
+              [7.1, 45.91],
+              [7.1, 45.9]
+            ]
+          ]
+        },
+        "quantity": "horizontal_displacement",
+        "description": "Stable bedrock used to estimate image displacement offsets."
+      }
+    ]
+  },
+  "links": [],
+  "assets": {
+    "data": {
+      "href": "./optical-correlation.tif",
+      "roles": ["data"]
+    }
+  }
+}

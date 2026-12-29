@@ -1,0 +1,42 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/measurement-reference/v0.1.0/schema.json"
+  ],
+  "id": "gnss",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [12.43, 41.87],
+        [12.47, 41.87],
+        [12.47, 41.91],
+        [12.43, 41.91],
+        [12.43, 41.87]
+      ]
+    ]
+  },
+  "bbox": [12.43, 41.87, 12.47, 41.91],
+  "properties": {
+    "datetime": "2025-01-01T00:00:00Z",
+    "mref:references": [
+      {
+        "id": "BASE-001",
+        "type": "baseline",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [12.51, 41.91, 125.42]
+        },
+        "description": "Surveyed GNSS base station."
+      }
+    ]
+  },
+  "links": [],
+  "assets": {
+    "data": {
+      "href": "./gnss.tif",
+      "roles": ["data"]
+    }
+  }
+}

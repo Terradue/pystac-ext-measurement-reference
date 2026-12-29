@@ -1,0 +1,52 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/measurement-reference/v0.1.0/schema.json"
+  ],
+  "id": "dem-differencing",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [10.735, 46.785],
+        [10.775, 46.785],
+        [10.775, 46.825],
+        [10.735, 46.825],
+        [10.735, 46.785]
+      ]
+    ]
+  },
+  "bbox": [10.735, 46.785, 10.775, 46.825],
+  "properties": {
+    "datetime": "2025-01-01T00:00:00Z",
+    "mref:references": [
+      {
+        "type": "calibration",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [10.75, 46.8],
+              [10.76, 46.8],
+              [10.76, 46.81],
+              [10.75, 46.81],
+              [10.75, 46.8]
+            ]
+          ]
+        },
+        "quantity": "elevation_change",
+        "value": 0,
+        "unit": "m",
+        "description": "Stable terrain assumed to have no elevation change."
+      }
+    ]
+  },
+  "links": [],
+  "assets": {
+    "data": {
+      "href": "./dem-differencing.tif",
+      "roles": ["data"]
+    }
+  }
+}

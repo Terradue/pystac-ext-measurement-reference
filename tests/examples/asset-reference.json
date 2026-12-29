@@ -1,0 +1,45 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/measurement-reference/v0.1.0/schema.json"
+  ],
+  "id": "asset-reference",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [12.47, 41.87],
+        [12.51, 41.87],
+        [12.51, 41.91],
+        [12.47, 41.91],
+        [12.47, 41.87]
+      ]
+    ]
+  },
+  "bbox": [12.47, 41.87, 12.51, 41.91],
+  "properties": {
+    "datetime": "2025-01-01T00:00:00Z"
+  },
+  "links": [],
+  "assets": {
+    "data": {
+      "href": "./asset-reference.tif",
+      "roles": ["data"],
+      "mref:references": [
+        {
+          "type": "baseline",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [12.4924, 41.8902]
+          },
+          "radius": 500,
+          "quantity": "los_velocity",
+          "value": -2.5,
+          "unit": "mm/year",
+          "description": "Assigned line-of-sight velocity of the moving area."
+        }
+      ]
+    }
+  }
+}

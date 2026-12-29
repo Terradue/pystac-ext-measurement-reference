@@ -1,0 +1,44 @@
+{
+  "type": "Feature",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/measurement-reference/v0.1.0/schema.json"
+  ],
+  "id": "geophysics",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [13.34, 38.095],
+        [13.38, 38.095],
+        [13.38, 38.135],
+        [13.34, 38.135],
+        [13.34, 38.095]
+      ]
+    ]
+  },
+  "bbox": [13.34, 38.095, 13.38, 38.135],
+  "properties": {
+    "datetime": "2025-01-01T00:00:00Z",
+    "mref:references": [
+      {
+        "id": "MAG-BASE-001",
+        "type": "calibration",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [13.36, 38.115]
+        },
+        "quantity": "magnetic_flux_density",
+        "value": 46500,
+        "unit": "nT"
+      }
+    ]
+  },
+  "links": [],
+  "assets": {
+    "data": {
+      "href": "./geophysics.tif",
+      "roles": ["data"]
+    }
+  }
+}
